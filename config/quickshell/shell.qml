@@ -38,13 +38,6 @@ ShellRoot {
             implicitHeight: 34
             color: Theme.colBg
 
-            margins {
-                top: 0
-                bottom: -4
-                left: 0
-                right: 0
-            }
-
             Rectangle {
                 anchors.fill: parent
                 color: Theme.colBg

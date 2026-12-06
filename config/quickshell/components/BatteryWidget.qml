@@ -31,10 +31,10 @@ DropdownWidget {
             if (level >= 15) return "󰢜"
             return "󰂅"
         }
-        if (plugged && (status === "Full" || level >= 95)) {
-            return "󰂄"
-        }
-        if (plugged && status !== "Discharging") {
+        // Conservation mode holds the charge near 80% on AC, and the EC then
+        // flips between "Not charging" and tiny "Discharging" readings.
+        // Plugged in means plugged in.
+        if (plugged) {
             return "󰂄"
         }
         // Discharging

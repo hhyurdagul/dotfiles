@@ -27,7 +27,7 @@ DropdownWidget {
     Process {
         id: topMemProc
         property string output: ""
-        command: ["sh", "-c", "ps -eo pid,comm,%mem,rss --sort=-rss --no-headers | awk '$2!=\"ps\" { printf \"%s\\t%s\\t%s\\t%.1f MB\\n\", $1, $2, $3, $4/1024 }' | head -10"]
+        command: ["sh", "-c", "ps -eo pid,%mem,rss,comm --sort=-rss --no-headers | awk '{ name = $4; for (i = 5; i <= NF; i++) name = name \" \" $i; if (name == \"ps\") next; printf \"%s\\t%s\\t%s\\t%.1f MiB\\n\", $1, name, $2, $3/1024 }' | head -10"]
         stdout: SplitParser {
             onRead: data => {
                 if (data) topMemProc.output += data + "\n"

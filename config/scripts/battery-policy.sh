@@ -1,29 +1,19 @@
-# On battery: power-saver and 60 Hz on the laptop panel. On AC: performance and
-# 120 Hz. Only AC transitions (and startup) apply a profile, so a manual choice
-# survives until the next plug event.
+# On battery: power-saver. On AC: performance. Only AC transitions (and startup)
+# apply a profile, so a manual choice survives until the next plug event.
+# The panel stays at 120 Hz: switching to 60 Hz on unplug is a full modeset that
+# blanks the screen for a second.
 
 online() {
 	cat /sys/class/power_supply/ADP1/online 2>/dev/null || printf '1\n'
 }
 
 apply() {
-	local rate mode
 	if [[ "$(online)" == "1" ]]; then
+		echo "AC connected: performance profile"
 		powerprofilesctl set performance || true
-		rate=120
 	else
+		echo "On battery: power-saver profile"
 		powerprofilesctl set power-saver || true
-		rate=60
-	fi
-
-	# The panel advertises 120.001/60.001 Hz and niri wants an exact match, so
-	# look the mode up instead of asking for @120/@60.
-	mode="$(niri msg --json outputs 2>/dev/null | jq -r --argjson rate "$rate" '
-		[."eDP-1".modes[]? | select(.width == 2880 and .height == 1800
-			and ((.refresh_rate / 1000) | round) == $rate)][0]
-		| select(.) | "\(.width)x\(.height)@\(.refresh_rate / 1000)"')" || mode=""
-	if [[ -n "$mode" ]]; then
-		niri msg output eDP-1 mode "$mode" || true
 	fi
 }
 

@@ -917,14 +917,14 @@ Item {
                     visible: centerInfo.weatherMinTemp !== "" || centerInfo.weatherMaxTemp !== ""
 
                     Text {
-                        text: " " + centerInfo.weatherMinTemp
+                        text: "󰁅 " + centerInfo.weatherMinTemp
                         textFormat: Text.PlainText
                         color: getTempColor(centerInfo.weatherMinTemp)
                         font.pixelSize: Theme.fontSize
                         font.family: Theme.fontFamily
                     }
                     Text {
-                        text: " " + centerInfo.weatherMaxTemp
+                        text: "󰁝 " + centerInfo.weatherMaxTemp
                         textFormat: Text.PlainText
                         color: getTempColor(centerInfo.weatherMaxTemp)
                         font.pixelSize: Theme.fontSize

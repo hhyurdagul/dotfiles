@@ -121,10 +121,7 @@ let
 
   sessionExit = pkgs.writeShellApplication {
     name = "session-exit";
-    runtimeInputs = [
-      lockScreen
-      pkgs.niri
-    ];
+    runtimeInputs = [ pkgs.niri ];
     text = builtins.readFile ../../config/scripts/session-exit.sh;
   };
 
@@ -177,19 +174,6 @@ let
         currency_symbols letterlike_symbols superscripts_and_subscripts emojis \
         --skin-tone neutral --prompt "unicode" "$@"
     '';
-  };
-
-  screenshot = pkgs.writeShellApplication {
-    name = "screenshot";
-    runtimeInputs = with pkgs; [
-      coreutils
-      grim
-      slurp
-      wl-clipboard
-      libnotify
-      util-linux
-    ];
-    text = builtins.readFile ../../config/scripts/screenshot.sh;
   };
 
   quickshellSession = pkgs.writeShellApplication {
@@ -252,8 +236,6 @@ let
     name = "battery-policy";
     runtimeInputs = with pkgs; [
       coreutils
-      jq
-      niri
       power-profiles-daemon
       upower
     ];
@@ -277,7 +259,6 @@ in
       nightlightToggle
       monitorToggle
       sessionExit
-      screenshot
       quickshellSession
       themeSwitcher
       nvidiaOffload
@@ -352,7 +333,13 @@ in
 
   systemd.user.services = {
     quickshell = lib.recursiveUpdate graphicalService {
-      Unit.Description = "Quickshell desktop shell";
+      Unit = {
+        Description = "Quickshell desktop shell";
+        # Home Manager swaps the per-file links into a new store path, which
+        # Quickshell's hot reload misses; it kept running stale QML after a
+        # switch. Tie the unit to the config so a switch restarts it.
+        X-Restart-Triggers = [ "${../../config/quickshell}" ];
+      };
       Service = {
         ExecStart = lib.getExe quickshellSession;
         Restart = "on-failure";
@@ -373,7 +360,7 @@ in
     };
 
     battery-policy = lib.recursiveUpdate graphicalService {
-      Unit.Description = "Battery power profile and laptop-panel refresh";
+      Unit.Description = "Power profile follows the AC adapter";
       Service = {
         ExecStart = lib.getExe batteryPolicy;
         # The loop ends cleanly if upower --monitor exits.

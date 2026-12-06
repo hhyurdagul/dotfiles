@@ -46,10 +46,7 @@
     };
   };
 
-  xdg.portal = {
-    enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-  };
+  xdg.portal.enable = true;
 
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono

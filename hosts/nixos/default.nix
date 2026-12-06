@@ -75,6 +75,10 @@
       openFirewall = true;
       extraSetFlags = [ "--operator=${username}" ];
     };
+
+    # NetworkManager and Tailscale hand DNS to resolved (per-link servers,
+    # split DNS for the tailnet, cache) instead of rewriting /etc/resolv.conf.
+    resolved.enable = true;
   };
 
   users = {

@@ -107,7 +107,7 @@ Default shortcuts omitted from `config.kdl` are not inherited.
 | `Super+Shift+F` | Fullscreen |
 | `Super+R` | Cycle column widths ⅓/½/⅔/full |
 | `Super+[` / `Super+]` (US), `Super+ğ` / `Super+ü` (Turkish) | Stack into the left/right adjacent column or expel from a stack |
-| `Super+Shift+M` | Lock and exit the native session |
+| `Super+Shift+M` | Exit the native session |
 | `Super+Alt+L/I/K/T/N/C` | Lock, toggle idle, next US/Turkish keyboard layout, theme, night light, laptop output |
 | `Super+Tab` | Previous workspace |
 | `Super+arrows` or `Super+H/J/K/L` | Focus left/down/up/right column/window, crossing monitors at edges |
@@ -234,4 +234,4 @@ No NixOS-level secrets integration exists yet (no `sops-nix` input, no `modules/
 
 ## Laptop policy
 
-The host enables NVIDIA PRIME offload, firmware updates, Thunderbolt authorization, thermald, zram, and systemd-oomd. On battery, `battery-policy` selects the power-saver profile and drops the laptop panel to 60 Hz; plugging in (or starting the session on AC) selects performance and restores 120 Hz. A profile picked by hand is left alone until the next plug or unplug. A udev rule in `hosts/nixos/hardware.nix` turns on Lenovo conservation mode whenever `ideapad_acpi` binds, limiting long-term charge to protect battery health. For a full charge before travel, run `echo 0 | sudo tee /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode`; the next boot turns it back on. The installed machine is a Lenovo Yoga Pro 7 14IMH9, type 83E2, with a Core Ultra 7 155H and a 14.5 inch 2.8K 120 Hz OLED. Its 16 GB LPDDR5X is soldered and has no RAM slots, so memory cannot be upgraded. The discrete-GPU configuration has one M.2 slot.
+The host enables NVIDIA PRIME offload, firmware updates, Thunderbolt authorization, thermald, zram, and systemd-oomd. On battery, `battery-policy` selects the power-saver profile; plugging in (or starting the session on AC) selects performance. It logs each AC transition (`journalctl --user -u battery-policy`). A profile picked by hand is left alone until the next plug or unplug. The panel stays at 120 Hz on battery: a 60 Hz switch is a full modeset that blanks the screen on every unplug. A udev rule in `hosts/nixos/hardware.nix` turns on Lenovo conservation mode whenever `ideapad_acpi` binds, which holds the battery around 75–80% on AC; there the EC alternates between "Not charging" and small "Discharging" readings, which is normal. For a full charge before travel, run `echo 0 | sudo tee /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode`; the next boot turns it back on. The installed machine is a Lenovo Yoga Pro 7 14IMH9, type 83E2, with a Core Ultra 7 155H and a 14.5 inch 2.8K 120 Hz OLED. Its 16 GB LPDDR5X is soldered and has no RAM slots, so memory cannot be upgraded. The discrete-GPU configuration has one M.2 slot.

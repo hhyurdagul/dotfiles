@@ -71,12 +71,32 @@ in
     hardware.bolt.enable = true;
     thermald.enable = true;
 
+    # The Copilot key sends LeftMeta+LeftShift+F23 in one burst. keyd turns that
+    # chord into Right Ctrl, which niri's xkb `compose:rctrl` makes Compose.
+    # Scoped to the built-in AT keyboard (0001:0001); external keyboards are untouched.
+    keyd = {
+      enable = true;
+      keyboards.internal = {
+        ids = [ "0001:0001" ];
+        settings.main."leftmeta+leftshift+f23" = "rightcontrol";
+      };
+    };
+
     # Lenovo conservation mode caps long-term charge to protect the battery.
     # Applied when ideapad_acpi binds, so it can't race the module load.
     udev.extraRules = ''
       ACTION=="add|bind", SUBSYSTEM=="platform", DRIVER=="ideapad_acpi", TEST=="conservation_mode", ATTR{conservation_mode}="1"
     '';
   };
+
+  # keyd re-emits the built-in keyboard through a virtual device. Mark it
+  # internal so libinput keeps disable-touchpad-while-typing working.
+  environment.etc."libinput/local-overrides.quirks".text = ''
+    [keyd virtual keyboard]
+    MatchUdevType=keyboard
+    MatchName=keyd virtual keyboard
+    AttrKeyboardIntegration=internal
+  '';
 
   zramSwap = {
     enable = true;

@@ -7,7 +7,7 @@
   fetchurl,
   autoPatchelfHook,
   dpkg,
-  makeWrapper,
+  makeShellWrapper,
   wrapGAppsHook3,
   alsa-lib,
   at-spi2-core,
@@ -37,16 +37,16 @@
 
 stdenv.mkDerivation rec {
   pname = "learnharness";
-  version = "0.4.1";
+  version = "0.7.0";
   src = fetchurl {
     url = "https://github.com/amosblomqvist/learnharness/releases/download/v${version}/LearnHarness-${version}-amd64.deb";
-    hash = "sha256-/AnnrB+amuJr2K2+wnkT5B4BTiwMX2q7sOIgfMpnHSY=";
+    hash = "sha256-NlUJsznG0ZGRtvj8wwv2HdO0yHQhT7BIbu3h7hBTJtY=";
   };
 
   nativeBuildInputs = [
     autoPatchelfHook
     dpkg
-    makeWrapper
+    makeShellWrapper
     wrapGAppsHook3
   ];
   buildInputs = [
@@ -98,11 +98,13 @@ stdenv.mkDerivation rec {
     runHook postInstall
   '';
 
-  # One wrapper carrying the GSettings schemas (GTK file dialogs) plus the
-  # Wayland flags; gappsWrapperArgs is only filled in during fixup.
+  # One shell wrapper carrying the GSettings schemas (GTK file dialogs) plus
+  # runtime-evaluated Wayland flags; gappsWrapperArgs is only filled during
+  # fixup, and wrapGAppsHook3 overrides makeWrapper with makeBinaryWrapper
+  # which would pass the ${...} shell expansion literally.
   dontWrapGApps = true;
   postFixup = ''
-    makeWrapper $out/share/learnharness/learnharness $out/bin/learnharness \
+    makeShellWrapper $out/share/learnharness/learnharness $out/bin/learnharness \
       "''${gappsWrapperArgs[@]}" \
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-wayland-ime}}"
   '';

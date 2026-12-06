@@ -47,7 +47,7 @@ DropdownWidget {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: wifiWidget.wifiConnected
-            text: " " + formatSpeed(downloadSpeed) + "  " + formatSpeed(uploadSpeed)
+            text: "󰁅 " + formatSpeed(downloadSpeed) + "  󰁝 " + formatSpeed(uploadSpeed)
             color: Theme.colNetwork
             font.pixelSize: Theme.fontSize - 2
             font.family: Theme.fontFamily

@@ -43,7 +43,7 @@ bindkey "^e" edit-command-line
 # shellcheck disable=SC1090
 (($+commands[fzf])) && source <(fzf --zsh)
 
-(($+commands[uv])) && eval "$(uv generate-shell-completion zsh)"
+# The uv package ships _uv in site-functions; only uvx needs a generated one.
 (($+commands[uvx])) && eval "$(uvx --generate-shell-completion zsh)"
 
 if (($+commands[zoxide])); then

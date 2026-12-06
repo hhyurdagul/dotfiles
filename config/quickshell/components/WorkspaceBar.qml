@@ -14,19 +14,18 @@ RowLayout {
     // Window class to icon mapping
     property var windowIcons: ({
         // Browsers
-        "firefox": "",
-        "org.mozilla.firefox": "",
-        "librewolf": "",
-        "floorp": "",
-        "cachy-browser": "",
+        "firefox": "󰈹",
+        "org.mozilla.firefox": "󰈹",
+        "librewolf": "󰈹",
+        "floorp": "󰈹",
+        "cachy-browser": "󰈹",
         "zen": "󰰷",
         "zen-browser": "󰰷",
         "zen-alpha": "󰰷",
-        "microsoft-edge": "",
-        "chromium": "",
-        "google-chrome": "",
+        "microsoft-edge": "󰇩",
+        "chromium": "󰊯",
+        "google-chrome": "󰊯",
         "brave-browser": "󰖟",
-        "vivaldi": "",
 
         // Terminals
         "kitty": "󰞷",
@@ -61,15 +60,15 @@ RowLayout {
         "zed": "󰵁",
         "subl": "󰅳",
         "sublime_text": "󰅳",
-        "jetbrains-idea": "",
-        "neovide": "",
+        "jetbrains-idea": "",
+        "neovide": "",
 
         // Media
-        "mpv": "",
+        "mpv": "",
         "vlc": "󰕼",
-        "spotify": "",
+        "spotify": "󰓇",
         "cider": "󰎆",
-        "celluloid": "",
+        "celluloid": "󰐌",
 
         // File managers
         "thunar": "󰝰",
@@ -81,20 +80,23 @@ RowLayout {
         // System
         "pavucontrol": "󱡫",
         "org.pulseaudio.pavucontrol": "󱡫",
-        "nwg-look": "",
-        "steam": "",
-        "obs": "",
-        "com.obsproject.studio": "",
-        "gimp": "",
-        "virt-manager": "",
+        "nwg-look": "󰏘",
+        "steam": "󰓓",
+        "obs": "󰑋",
+        "com.obsproject.studio": "󰑋",
+        "gimp": "",
+        "virt-manager": "󰍹",
 
         // Office
         "onlyoffice-desktopeditors": "󰏆",
         "DesktopEditors": "󰏆",
         "onlyoffice": "󰏆",
-        "libreoffice-writer": "",
-        "libreoffice-calc": "",
+        "libreoffice-writer": "",
+        "libreoffice-calc": "",
         "libreoffice-startcenter": "󰏆",
+        // Exact match keeps Obsidian off the "obs" substring match.
+        "md.obsidian.Obsidian": "󰇈",
+        "obsidian": "󰇈",
 
         // Claude Code / AI
         "claude": "󰚩",

@@ -49,9 +49,7 @@ in
       brightnessctl
       cliphist
       ddcutil
-      grim
       playerctl
-      slurp
       wl-clipboard
       xdg-terminal-exec
       wlsunset
@@ -95,11 +93,8 @@ in
       omp
       pi
       prime-agent
-      grok-bot
       ccusage
       herdr
-      t3code
-      t3code-desktop
       codex
     ])
     ++ [
@@ -109,19 +104,16 @@ in
       unstable.zed-editor
     ];
 
-  # OpenMausBot writes this entry itself, but from inside its FHS sandbox it
-  # sees the unwrapped -extracted binary, which can't run outside the wrapper
-  # and goes stale on every update. Own the file so login uses the wrapper.
+  # OpenMausBot writes its own login entry, pointing at the unwrapped
+  # -extracted binary from inside its FHS sandbox, which can't run outside the
+  # wrapper. Own the file and hide it, so the app can't re-enable autostart.
   xdg.configFile."autostart/openmausbot.desktop" = {
     force = true;
     text = ''
       [Desktop Entry]
       Type=Application
       Name=OpenMausBot
-      Exec=${pkgs.lib.getExe openmausbot} --omb-hidden
-      NoDisplay=true
-      X-GNOME-Autostart-enabled=true
-      X-OpenMausBot-Lending=true
+      Hidden=true
     '';
   };
 }

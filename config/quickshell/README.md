@@ -54,7 +54,7 @@ Uses a warm palette taken from the wallpapers (`config/wallpapers`), switched at
   - **Camera (`CameraIndicatorWidget.qml`)**: Red pill with `REC` badge while any process holds a `/dev/video*` node open.
   - **Microphone (`MicIndicatorWidget.qml`)**: Orange mic icon while any app captures from an input device (dictation, calls, recordings); sink monitors don't count.
   - **Idle Inhibitor (`IdleIndicatorWidget.qml`)**: Click to toggle the idle inhibitor (`idle-toggle`, also on Super+Alt+I). While it is on, the icon is highlighted and `idle-inhibit.service` holds a systemd idle lock, so the screen doesn't dim, turn off, lock, or suspend. The idle daemon itself keeps running.
-  - **Power Menu (`PowerWidget.qml`)**: Lock, Suspend, Logout, Reboot, and Shutdown. Logout uses `session-exit`, which locks before leaving the Niri session. Actions run detached, so they survive a Quickshell restart.
+  - **Power Menu (`PowerWidget.qml`)**: Lock, Suspend, Logout, Reboot, and Shutdown. Logout uses `session-exit`, which leaves the Niri session. Actions run detached, so they survive a Quickshell restart.
 
 ---
 
@@ -79,7 +79,7 @@ readonly property int cardRadius: 12       // Corner radius for all popups and t
 readonly property string fontFamily: "JetBrainsMono Nerd Font"
 ```
 
-To tweak any aspect of the UI, edit `Theme.qml`. Direct edits to the running configuration hot-reload. With the Home Manager setup, rebuild to install the changes, then run `systemctl --user restart quickshell` to load the new Nix store files; replacing the configuration symlinks does not reliably trigger hot-reload.
+To tweak any aspect of the UI, edit `Theme.qml`. Direct edits to the running configuration hot-reload. With the Home Manager setup, rebuild and switch: the `quickshell` unit carries `X-Restart-Triggers` on this directory's store path, so the switch restarts it with the new files. Hot reload alone misses the symlink swap.
 
 ---
 
@@ -238,5 +238,5 @@ While Handy records, change focused outputs and cancel from the dictation card;
 exercise volume/brightness keys and confirm OSD placement. Open and close the
 camera (the `REC` pill should follow within a second), toggle the idle
 inhibitor from the bar and with Super+Alt+I, and right-click the volume widget.
-Test Logout only when ready to leave the session; it must lock first and
-terminate that session.
+Test Logout only when ready to leave the session; it must terminate that
+session.

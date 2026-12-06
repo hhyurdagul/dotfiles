@@ -131,7 +131,7 @@ def main():
         f"<b>{area}</b>",
         f"<big>{icon}</big>",
         f"Feels like {feels_like}°C",
-        f" {min_temp}°C\t\t {max_temp}°C",
+        f"{min_temp}°C\t\t{max_temp}°C",
     ]
     tooltip_lines.extend(
         f"Rain {hour:02d}:00 {chance}%"
