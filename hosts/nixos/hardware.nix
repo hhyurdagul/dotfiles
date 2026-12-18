@@ -21,9 +21,12 @@ in
     firmware = [ pkgs.sof-firmware ];
     cpu.intel.npu.enable = true;
 
+    # intel-media-driver is the Intel iGPU's VA-API driver (iHD); without it
+    # video players and browsers decode in software.
     graphics = {
       enable = true;
       enable32Bit = true;
+      extraPackages = [ pkgs.intel-media-driver ];
     };
 
     nvidia = {

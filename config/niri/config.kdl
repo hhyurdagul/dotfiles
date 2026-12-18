@@ -55,6 +55,12 @@ output "Lenovo Group Limited R27i-30 U533F1TR" {
     position x=0 y=0
 }
 
+output "Technical Concepts Ltd Beyond TV 0x00010000" {
+    mode "3840x2160@60.000"
+    scale 2
+    position x=0 y=0
+}
+
 // Other outputs use native preferred mode, automatic scale and right placement.
 // Names, not dynamic indices, preserve numeric workspace identity on reconnect.
 // The niri-display-policy service sorts these numerically after output migration.

@@ -198,7 +198,7 @@ Reload the current shell after a switch with `sz`. Shell fragments are zsh: chec
 
 The clipboard icon immediately after the system tray opens searchable text and image history. Click or press Enter to copy an entry, Delete to remove one, and confirm before clearing everything. The current clipboard is not cleared with the history.
 
-`imv` is the image viewer. File Roller opens zip, tar, gzip, 7z, and RAR archives (`unar` supplies RAR extraction). Satty annotates screenshots. OBS Studio records and streams.
+`imv` is the image viewer and `mpv` the video player, decoding on the Intel iGPU through VA-API. File Roller opens zip, tar, gzip, 7z, and RAR archives (`unar` supplies RAR extraction). Satty annotates screenshots. GPU Screen Recorder records the screen; OBS Studio records and streams.
 
 ## Disk health
 

@@ -78,7 +78,7 @@ let
     // withApp "org.gnome.Papers.desktop" [ "application/pdf" ]
     // withApp "org.gnome.FileRoller.desktop" archiveTypes
     // withApp "imv.desktop" imageTypes
-    // withApp "vlc.desktop" videoTypes;
+    // withApp "mpv.desktop" videoTypes;
 in
 {
   imports = [
@@ -186,6 +186,16 @@ in
     direnv = {
       enable = true;
       nix-direnv.enable = true;
+    };
+
+    # Decode on the Intel iGPU (VA-API, through the Wayland display) instead
+    # of in software; falls back to the CPU for codecs the iGPU lacks.
+    mpv = {
+      enable = true;
+      config = {
+        hwdec = "auto-safe";
+        vo = "gpu-next";
+      };
     };
   };
 

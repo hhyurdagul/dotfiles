@@ -27,8 +27,8 @@ in
       unar
       fuzzel
       godot
+      gpu-screen-recorder-gtk
       kitty
-      kooha
       libnotify
       libreoffice
       imv
@@ -43,12 +43,12 @@ in
       quickshell
       satty
       solaar
-      vlc
 
       # Wayland and media integration
       brightnessctl
       cliphist
       ddcutil
+      ffmpeg
       playerctl
       wl-clipboard
       xdg-terminal-exec
@@ -75,9 +75,11 @@ in
       sops
       typst
       (python3Packages.toPythonApplication python3Packages.trafilatura)
+      unzip
       uv
       wget
       yazi
+      zip
       zoxide
     ])
     ++ [

@@ -48,6 +48,11 @@
 
   xdg.portal.enable = true;
 
+  # Kooha can't take niri's DMA-BUF screencasts. GPU Screen Recorder can, and
+  # its setcap gsr-kms-server wrapper also records a monitor without the
+  # portal's picker. Encodes through VA-API on the iGPU.
+  programs.gpu-screen-recorder.enable = true;
+
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
     noto-fonts
