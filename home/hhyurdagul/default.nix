@@ -132,7 +132,12 @@ in
   programs = {
     home-manager.enable = true;
 
-    git.enable = true;
+    git = {
+      enable = true;
+      # Each project's `_social` link points into ~/Dev/Social, the one repo for
+      # posts and media. No slash at the end, so the symlink itself matches.
+      ignores = [ "/_social" ];
+    };
 
     zsh = {
       enable = true;
